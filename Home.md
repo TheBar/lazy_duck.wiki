@@ -31,13 +31,13 @@ ld.form.formWrite.submit();
 
 [[basic]] : 기본 용어 정의  
 [[LD]] : Lazy Duck 객체  
-[[form]] : ld_form  
+[[form]] : class.ld-form  
 [[date]] :   
-[[template]] : ld_template  
-[[tab]] : ld_tab  
-[[toggle]] : ld_toggle  
-[[area]] : ld_area  
-[[input]] : ld_input form에 포함되지 않는 특수한 녀석들만  
+[[template]] : class.ld-template  
+[[tab]] : class.ld-tab  
+[[toggle]] : class.ld-toggle  
+[[area]] : class.ld-area  
+[[input]] : class.ld-input form에 포함되지 않는 특수한 녀석들만  
 [[ext]] : 함수 설정 - 내부에서 callback 등을 대신하기 위해 사용  
 [[pattern]] : input pattern 설정  
 [[event]] : 이벤트에 대한 정의  
