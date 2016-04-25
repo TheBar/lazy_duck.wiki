@@ -9,3 +9,4 @@
 |실행|invoke|
 |submit|submit|
 |class|class|
+|복제|clone|
