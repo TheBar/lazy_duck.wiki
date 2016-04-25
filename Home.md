@@ -10,7 +10,7 @@
 * 인스턴스화 : var ld = LD.init();
 * 실제 객체는 ld를 사용
 
-
+[[basic]] : 기본 용어 정의  
 [[form]] : ld_form  
 [[date]] :   
 [[template]] : ld_template  
