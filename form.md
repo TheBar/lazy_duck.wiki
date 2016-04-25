@@ -1,0 +1,271 @@
+# Form
+
+|attribute|설명|
+|----|----|
+|action|주소|
+|method|get / post|
+|data-confirm|submit시 confirm창에 띄울 메세지|
+|data-before-submit|submit시에 grabForm 한 결과에 대한 assert : return true -> submit 아니면 무시|
+|enctype|"multipart/form-data" 지원|
+
+
+## 일반적인 POST
+
+```
+<form id="formSearch" action="/url/" method="post" data-confirm="데이터를 보냅니다?" data-before-submit="func(data)">
+	<input type="hidden" name="boardTypeMCD" value="1" />
+	<input type="hidden" name="best" value="2" />
+	<input type="hidden" name="movie[]" value="2" />
+	<input type="hidden" name="movie[]" value="3" />
+	<input type="hidden" name="empty" value="" />
+	<input type="hidden" name="" value="" />
+</form>
+
+function func(data) {
+// data = {boardTypeMCD: '1', best: '2', movie: ['2', '3']}
+	if('1' == boardTypeMCD)
+		return false;
+	return true;
+}
+```
+
+* func(data) 에는 해당 form의 데이터가 json 형태로 들어가게 되어있다
+* array 형태는 name에 []을 붙이면 된다, 스프링에서는 "name[]" 으로 받게 되어 있다. -> php / jsp 모두 사용 가능한 형태이다. 다중 파일 업로드시에도 적용이 된다. "file[]" 등
+* value가 비어 있거나 name이 비어있으면 쓰지 않는다.
+* func가 true 이면 submit을 하고 false 이면 submit 하지 않는다
+* 순서
+* - 브라우저 form 체크 : input, select, textarea - required, pattern, maxlength 등등
+* - 내부 form 체크 : 위와 동일한 기능을 한번더 수행함 - 체크하지 못하는 브라우저 때문에 - alert은 title 기준
+* - data-confirm : data-confirm 이 있을경우 confirm으로 확인함
+* - data-before-submt : 사용자의 마지막 assert
+
+## 파일 업로드
+
+```
+<form id="formExcelUpload" method="POST" action="/upload" enctype="multipart/form-data">
+	<fieldset>
+		<label>엑셀파일</label>
+		<input type="file" name="file" value="multiPartFileSingle" />
+		<input type="submit" value="등록" class="btn_red btn-c-layout "/>
+	</fieldset>
+</form>
+```
+
+
+
+* input type="file" name="file" : value 값은 중요하지 않다
+* 다른 hidden이나 text 등 잘 전달됨
+
+## Form 객체
+
+|attribute|설명|
+|----|----|
+|callback|요청 성공후 호출될 함수|
+|data|데이터 : 자유 형식|
+|list|리스트 : 자유 형식|
+|resultCode|결과 코드 : 자유 형식|
+|resultMessage|결과 메세지 : 자유 형식|
+
+
+|method|설명|
+|----|----|
+|static setResultFunction|요청 성공시 받은 json을 선 처리함 success 여부 때문에 사용함|
+|submit|submit을 요청|
+|alert|form resultCode에 따른 alert 메세지|
+|set|하위 input.value을 설정함|
+|get|하위 input.value을 찾아서 리턴함|
+|add|하위 input.value을 생성|
+|remove|하위 input을 삭제|
+|clear|하위 input.value의 값을 없앰|
+
+|getter/setter|설명|
+|----|----|
+|setCallback|요청 성공후 호출될 함수 지정|
+|getCallback|요청 성공후 호출될 함수 리턴|
+|setData|form 의 data를 설정|
+|getData|form 의 data를 리턴 / null|
+|setList|form 의 list를 설정|
+|getList|form 의 list를 리턴 / null|
+|setResultCode|form 의 resultCode를 설정 : 형태는 자유|
+|getResultCode|form 의 resultCode를 리턴|
+|setResultMessage|form 의 resultMessage를 설정 : 형태는 자유|
+|getResultMessage|form 의 resultMessage를 리턴|
+
+## Method
+
+### setResultFunction
+
+초기화에 사용 하며 공통으로 설정함, Success 구분을 위해 true / false를 꼭 리턴해야한다
+크게 중요하진 않으나 편의를 위함
+list / data 등을 설정 함
+폼 별 설정은 구현할수 있으나 현재 사용할 이유가 없다
+매개변수는 각각 자신의 전체 인스턴스, form 인스턴스, 결과 json 이다.
+
+```
+LD.form.setResultFunction(function(json, form, ld) {
+	form.setResultCode(json.Res);
+	form.setResultMessage(json.ResultMessage);
+
+	if(0 == json.Res) {
+		if(json.data)
+			form.setData(json.data);
+
+		if(json.data && json.data.list)
+			form.setList(json.data.list);
+		return true;
+	}
+
+	return false;
+});
+```
+
+만약 구현 한다면 다음과 같은 모양
+```
+ld.form.formWrite.setResultFunction(function(json) {
+	return true;
+});
+```
+
+### setCallback
+
+submit 이후에 불려질 함수 설정
+```
+ld.form.formWrite.setCallback(function(success, data, form, ld) {
+	if(success) {
+		// -- Deal data
+	} else {
+		if(!data) {
+			// -- Network error
+		} else {
+			// -- setResultFunction의 결과가 false인 경우
+			// -- 그냥 data를 가지고 움직이거나 하면 된다
+
+			form.alert({
+				-1: '파라메터 오류 :msg: :code:',
+				-2: '그냥 에러'
+			});
+		}
+	}
+});
+```
+
+### alert
+
+form.alert(map) : map의 key와 resultCode를 매칭시켜 value를 출력한다.
+value의 :msg:, :code: 는 resultMessage, resultCode로 치환된다.
+```
+form.alert({
+	-1: '파라메터 오류 :msg: :code:',
+	-2: '그냥 에러'
+});
+```
+
+위 코드는 아래와 같이 동작한다
+```
+var message = map[getResultCode()];
+if(message) {
+	message = message.replace(/:msg:/, getResultMessage();
+	message = message.replace(/:code:/, getResultCode();
+	alert(message);
+} else {
+	alert("메세지 지정이 잘못되었습니다.");
+}
+```
+
+### set
+
+form.set('name', value) : form의 input / select / textarea 등의 자식을 찾아서 value를 설정함
+```
+form.set('best', 3);
+```
+
+```
+<input type="hidden" name="best" value="3" />
+```
+
+form.set({}) : form의 input / select / textarea 등의 자식의 찾아서 value를 설정 하거나, 없는경우 생성한다
+```
+form.set({best: 3, newItem: 'hello'});
+```
+
+```
+...
+<input type="hidden" name="best" value="3" />
+<input type="hidden" name="newItem" value="hello" />
+...
+```
+
+### get
+
+form.get('name') : form의 input value 값을 리턴함
+```
+var best = form.get('best');
+
+// best = '2';
+```
+
+form.get() : form의 전체 value를 obj 형태로 리턴함 - grabForm 함수를 호출한 결과
+```
+var obj = form.get();
+
+/*
+obj = {
+	boardTypeMCD: '1',
+	best: '2',
+	movie: ['2', '3']
+}
+*/
+```
+
+### add
+
+form.add('name', value) : 없으면 생성, 있으면, 하나더 생성, array 에 많이 쓰인다. [] 이름 체크는 하지 않는다. - 사용자의 몫
+
+```
+form.add('movie[]', 'The Matrix');
+form.add('movie[]', 'Ex Machina');
+form.add('movie[]', 'The edge of tomorrow');
+```
+
+```
+...
+<input type="hidden" name="movie[]" value="2" />
+<input type="hidden" name="movie[]" value="3" />
+<input type="hidden" name="movie[]" value="The Matrix" />
+<input type="hidden" name="movie[]" value="Ex Machina" />
+<input type="hidden" name="movie[]" value="The edge of tomorrow" />
+...
+```
+
+### remove
+
+form.remove('name') : 해당 input을 삭제함
+<pre>
+form.remove('best'); // -- isBest 삭제
+form.remove('movie[]'); // -- movie[] 전체 삭제
+</pre>
+
+grabForm 시에 데이터를 가져오지 않는것이지, 실제 input은 남아 있다. (empty)
+
+```
+<input type="hidden" name="boardTypeMCD" value="1" />
+<input type="hidden" name="empty" value="" />
+<input type="hidden" name="" value="" />
+```
+
+### clear
+
+form.clear('name') : 해당 input의 값을 없앰, array 경우 값은 없애지만 남아 있음, -> remove를 쓰기 권함
+```
+form.clear('best');
+form.clear('movie[]');
+```
+
+```
+...
+<input type="hidden" name="best" value="" />
+<input type="hidden" name="movie[]" value="" />
+<input type="hidden" name="movie[]" value="" />
+<input type="hidden" name="movie[]" value="" />
+...
+```
