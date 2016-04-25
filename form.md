@@ -5,7 +5,7 @@
 |action|주소|
 |method|get / post|
 |data-confirm|submit시 confirm창에 띄울 메세지|
-|data-before-submit|submit시에 grabForm 한 결과에 대한 assert : return true -> submit 아니면 무시|
+|data-before-submit|submit시에 grabForm 한 결과에 대한 assert, array 가능|
 |enctype|"multipart/form-data" 지원|
 
 
@@ -51,7 +51,26 @@ function func(data) {
 </form>
 ```
 
+## Attributes
 
+### data-before-submit
+submit전의 assert 항목(들)
+
+```javascript
+<form data-beofre-submit="assert(data)">
+
+<form data-beofre-submit="[assertFile(data), assertDate(data)]" />
+
+function assertFile(data) {
+if(!data.file1) {
+	alert("Empty File Error");
+	return false; // -- 더이상 assertDate를 진행하지 않고 중단
+}
+```
+
+* data는 grabForm의 결과 object이다
+* data를 조작할수 있다
+* return이 모두 true 일때만 submit을 진행함
 
 * input type="file" name="file" : value 값은 중요하지 않다
 * 다른 hidden이나 text 등 잘 전달됨
