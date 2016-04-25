@@ -2,13 +2,32 @@
 | 내용        | 결과           |
 | ---- |----|
 |오브젝트 명|LD|
-|클레스 명|ld|
-
+|복제된 instance 명|ld|
 
 * 초기 설정 등은 LD를 직접 사용
 * - LD.form.setResultFunction() 등
-* 인스턴스화 : var ld = LD.init();
-* 실제 객체는 ld를 사용
+* 복제 인스턴스 : var ld = LD.clone();
+* LD만 사용해도 아무런 문제가 없다
+* 구조는 다음과 같이 쓰길 권함
+```javascript
+// -- File LD-project.js
+LD.set({'basic things'});
+var ld = LD.clone(); // -- Global instance
+ld.ext.add('formWrite', function(data) {} );
+ld.invoke(true);
+```
+
+```javascript
+// -- File each.html
+<form id="formWrite" class="ld-form" action="action.html" method="post" data-confirm="Want to write?" data-before-submit="ld.ext.formWrite(data)" >
+// -- include JQuery
+// -- include Underscore
+// -- include LD.js
+// -- include LD-project.js
+
+// -- Use!!
+ld.form.formWrite.submit();
+```
 
 [[basic]] : 기본 용어 정의  
 [[LD]] : Lazy Duck 객체  
