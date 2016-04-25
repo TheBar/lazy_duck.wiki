@@ -40,4 +40,5 @@ ld.form.formWrite.submit();
 [[input]] : ld_input form에 포함되지 않는 특수한 녀석들만  
 [[ext]] : 함수 설정 - 내부에서 callback 등을 대신하기 위해 사용  
 [[pattern]] : input pattern 설정  
+[[event]] : 이벤트에 대한 정의  
 [[underscore_ext]] : underscore 추가 기능  
