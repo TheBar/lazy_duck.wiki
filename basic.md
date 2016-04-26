@@ -13,3 +13,5 @@
 |속성|attr|
 |함수|ext|
 |이름|name|
+|앞에 붙는거|prefix : ld|
+|뒤에 붙는거|postfix : form|
