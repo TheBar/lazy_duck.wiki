@@ -85,17 +85,24 @@ if(!data.file1) {
 |resultCode|결과 코드 : 자유 형식|
 |resultMessage|결과 메세지 : 자유 형식|
 
-
 |method|설명|
 |----|----|
 |static setResultFunction|요청 성공시 받은 json을 선 처리함 success 여부 때문에 사용함|
-|submit|submit을 요청|
-|alert|form resultCode에 따른 alert 메세지|
-|set|하위 input.value을 설정함|
-|get|하위 input.value을 찾아서 리턴함|
-|add|하위 input.value을 생성|
-|remove|하위 input을 삭제|
-|clear|하위 input.value의 값을 없앰|
+|static / local submit|submit을 요청|
+|static / local alert|form resultCode에 따른 alert 메세지|
+|static / local set|하위 input.value을 설정함|
+|static / local get|하위 input.value을 찾아서 리턴함|
+|static / local add|하위 input.value을 생성|
+|static / local remove|하위 input을 삭제|
+|static / local clear|하위 input.value의 값을 없앰|
+|static / local fromJson|json 객체를 현재 form에 설정함 - array 등도 모두 처리 input hidden|
+|static / local toJson|json 객체로 현재 데이터를 받음|
+|static / local syncTo|현재 데이터를 다른곳으로 복사함, this.fromJson -> destination.toJson 작업|
+|static / local syncFrom|destination form을 현재 form으로 복사함 destination.toJson -> this.fromJson 작업|
+
+* static / local 이란 ld.form.submit($('#formWrite')), ld.form.formWrite.submit() 으로 호출 할수 있다는것이다  
+* static 함수는 첫번째 인자로 무조건 JQObject / LDFormObject 를 받아야 한다. JQObject라면 LDForm으로 변환함
+* local 함수는 static으로 자신을 넘김
 
 |getter/setter|설명|
 |----|----|
