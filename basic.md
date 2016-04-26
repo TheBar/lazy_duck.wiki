@@ -12,3 +12,4 @@
 |복제|clone|
 |속성|attr|
 |함수|ext|
+|이름|name|
