@@ -100,6 +100,7 @@ if(!data.file1) {
 |static / local toJson|json 객체로 현재 데이터를 받음|
 |static / local syncTo|현재 데이터를 다른곳으로 복사함, this.fromJson -> destination.toJson 작업|
 |static / local syncFrom|destination form을 현재 form으로 복사함 destination.toJson -> this.fromJson 작업|
+|invoke|JQObject를 대상으로 form을 설정함|
 
 * static / local 이란 ld.form.submit($('#formWrite')), ld.form.formWrite.submit() 으로 호출 할수 있다는것이다  
 * static 함수는 첫번째 인자로 무조건 JQObject / LDFormObject 를 받아야 한다. JQObject라면 LDForm으로 변환함
@@ -130,7 +131,7 @@ list / data 등을 설정 함
 폼 별 설정은 구현할수 있으나 현재 사용할 이유가 없다
 매개변수는 각각 자신의 전체 인스턴스, form 인스턴스, 결과 json 이다.
 
-```
+```javascript
 LD.form.setResultFunction(function(json, form, ld) {
 	form.setResultCode(json.Res);
 	form.setResultMessage(json.ResultMessage);
@@ -149,7 +150,7 @@ LD.form.setResultFunction(function(json, form, ld) {
 ```
 
 만약 구현 한다면 다음과 같은 모양
-```
+```javascript
 ld.form.formWrite.setResultFunction(function(json) {
 	return true;
 });
@@ -158,7 +159,7 @@ ld.form.formWrite.setResultFunction(function(json) {
 ### setCallback
 
 submit 이후에 불려질 함수 설정
-```
+```javascript
 ld.form.formWrite.setCallback(function(success, data, form, ld) {
 	if(success) {
 		// -- Deal data
@@ -182,7 +183,7 @@ ld.form.formWrite.setCallback(function(success, data, form, ld) {
 
 form.alert(map) : map의 key와 resultCode를 매칭시켜 value를 출력한다.
 value의 :msg:, :code: 는 resultMessage, resultCode로 치환된다.
-```
+```javascript
 form.alert({
 	-1: '파라메터 오류 :msg: :code:',
 	-2: '그냥 에러'
@@ -190,7 +191,7 @@ form.alert({
 ```
 
 위 코드는 아래와 같이 동작한다
-```
+```javascript
 var message = map[getResultCode()];
 if(message) {
 	message = message.replace(/:msg:/, getResultMessage();
@@ -204,20 +205,20 @@ if(message) {
 ### set
 
 form.set('name', value) : form의 input / select / textarea 등의 자식을 찾아서 value를 설정함
-```
+```javascript
 form.set('best', 3);
 ```
 
-```
+```javascript
 <input type="hidden" name="best" value="3" />
 ```
 
 form.set({}) : form의 input / select / textarea 등의 자식의 찾아서 value를 설정 하거나, 없는경우 생성한다
-```
+```javascript
 form.set({best: 3, newItem: 'hello'});
 ```
 
-```
+```javascript
 ...
 <input type="hidden" name="best" value="3" />
 <input type="hidden" name="newItem" value="hello" />
@@ -227,14 +228,14 @@ form.set({best: 3, newItem: 'hello'});
 ### get
 
 form.get('name') : form의 input value 값을 리턴함
-```
+```javascript
 var best = form.get('best');
 
 // best = '2';
 ```
 
 form.get() : form의 전체 value를 obj 형태로 리턴함 - grabForm 함수를 호출한 결과
-```
+```javascript
 var obj = form.get();
 
 /*
@@ -244,7 +245,7 @@ obj = {
 	movie: ['2', '3']
 }
 */
-```
+```javascript
 
 ### add
 
@@ -256,7 +257,7 @@ form.add('movie[]', 'Ex Machina');
 form.add('movie[]', 'The edge of tomorrow');
 ```
 
-```
+```javascript
 ...
 <input type="hidden" name="movie[]" value="2" />
 <input type="hidden" name="movie[]" value="3" />
@@ -276,7 +277,7 @@ form.remove('movie[]'); // -- movie[] 전체 삭제
 
 grabForm 시에 데이터를 가져오지 않는것이지, 실제 input은 남아 있다. (empty)
 
-```
+```javascript
 <input type="hidden" name="boardTypeMCD" value="1" />
 <input type="hidden" name="empty" value="" />
 <input type="hidden" name="" value="" />
@@ -285,16 +286,26 @@ grabForm 시에 데이터를 가져오지 않는것이지, 실제 input은 남�
 ### clear
 
 form.clear('name') : 해당 input의 값을 없앰, array 경우 값은 없애지만 남아 있음, -> remove를 쓰기 권함
-```
+```javascript
 form.clear('best');
 form.clear('movie[]');
 ```
 
-```
+```javascript
 ...
 <input type="hidden" name="best" value="" />
 <input type="hidden" name="movie[]" value="" />
 <input type="hidden" name="movie[]" value="" />
 <input type="hidden" name="movie[]" value="" />
 ...
+```
+
+## invoke
+form.invoke(JQObject) : 대상 JQObject를 form의 대상으로 지정함
+```javascript
+var form = new LazyDuckForm();
+form.invoke($(".ld-form"));
+
+// -- 실제 작동 - form의 이름을 id로 설정
+form.name = JQObject.name('id');
 ```
