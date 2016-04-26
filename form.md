@@ -79,6 +79,7 @@ if(!data.file1) {
 
 |attribute|설명|
 |----|----|
+|obj|JQuery 원본 Object|
 |callback|요청 성공후 호출될 함수|
 |data|데이터 : 자유 형식|
 |list|리스트 : 자유 형식|
@@ -106,6 +107,8 @@ if(!data.file1) {
 
 |getter/setter|설명|
 |----|----|
+|getObj|대상 JQuery Object|
+|setObj|대상 JQuery Object|
 |setCallback|요청 성공후 호출될 함수 지정|
 |getCallback|요청 성공후 호출될 함수 리턴|
 |setData|form 의 data를 설정|
