@@ -101,6 +101,9 @@ if(!data.file1) {
 |static / local syncTo|현재 데이터를 다른곳으로 복사함, this.fromJson -> destination.toJson 작업|
 |static / local syncFrom|destination form을 현재 form으로 복사함 destination.toJson -> this.fromJson 작업|
 |invoke|JQObject를 대상으로 form을 설정함|
+|showAdd|결과 보여주기 함수|
+|showSet|결과 보여주기 함수|
+|showDebug|결과 디버깅용 함수|
 
 * static / local 이란 ld.form.submit($('#formWrite')), ld.form.formWrite.submit() 으로 호출 할수 있다는것이다  
 * static 함수는 첫번째 인자로 무조건 JQObject / LDFormObject 를 받아야 한다. JQObject라면 LDForm으로 변환함
@@ -159,8 +162,17 @@ ld.form.formWrite.setResultFunction(function(json) {
 ### setCallback
 
 submit 이후에 불려질 함수 설정
+* 매개변수는 하나 callback 함수
+* callback의 매개변수는 다음과 같다
+1. success : true / false 성공 실패
+2. data : json 객체 전부
+3. form : 호출한 form 항상 존재
+4. ld : 호출한 ld null 가능
+5. area : ld.area - ld.area 다 쓰려면 귀찮으니까 넣는다 null 가능
+6. template : ld.template - ld.template 다 쓰려면 귀찮으니까 넣는다 null 가능
+
 ```javascript
-ld.form.formWrite.setCallback(function(success, data, form, ld) {
+ld.form.formWrite.setCallback(function(success, data, form, ld, area, template) {
 	if(success) {
 		// -- Deal data
 	} else {
@@ -308,4 +320,31 @@ form.invoke($(".ld-form"));
 
 // -- 실제 작동 - form의 이름을 id로 설정
 form.name = JQObject.name('id');
+```
+
+## showAdd
+form.showAdd(JQArea, template);
+JQArea에 Append함
+* JQArea : JQArea.append 가능한 객체
+* template : template({}) 가능한 underscore 템플릿
+```javascript
+form.showAdd(areaResult, t.templateShow);
+```
+
+## showSet
+form.showSet(JQArea, template);
+JQArea를 다 지우고 랜더링
+* JQArea : JQArea.empty(). JQArea.html() 가능한 객체
+* template : template({}) 가능한 underscore 템플릿
+```javascript
+form.showSet(areaResult, t.templateShow);
+```
+
+## showDebug
+form.showDebug(JQArea, template);
+JQArea를 다 지우고 랜더링, 데이터의 모든것을 다 리스트 하여 출력 - 초기 개발시 테스트용
+* JQArea : JQArea.empty(). JQArea.html() 가능한 객체
+* template : template({}) 가능한 underscore 템플릿
+```javascript
+form.showDebug(areaResult, t.templateShow);
 ```
