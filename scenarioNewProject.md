@@ -16,7 +16,7 @@ $(function() {
 <form id="formWrite" class="ld-form" action="action.html" method="post" data-confirm="Want to write?" data-before-submit="ld.ext.formWrite(data)" >
 // -- include JQuery
 // -- include Underscore
-// -- include LD.js
+// -- include LD.js (모듈화 한다면 ext가 가장 먼저)
 // -- include LD-project.js
 
 // -- Use!!
