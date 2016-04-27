@@ -43,4 +43,4 @@ ld.form.formWrite.submit();
 [[event]] : 이벤트에 대한 정의  
 [[underscore_ext]] : underscore 추가 기능  
 
-[[예상]] : 예상 시나리오
+[[scenario]] : 예상 시나리오
