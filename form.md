@@ -104,6 +104,7 @@ if(!data.file1) {
 |showAdd|결과 보여주기 함수|
 |showSet|결과 보여주기 함수|
 |showDebug|결과 디버깅용 함수|
+|setAttr|action 등 설정|
 
 * static / local 이란 ld.form.submit($('#formWrite')), ld.form.formWrite.submit() 으로 호출 할수 있다는것이다  
 * static 함수는 첫번째 인자로 무조건 JQObject / LDFormObject 를 받아야 한다. JQObject라면 LDForm으로 변환함
