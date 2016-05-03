@@ -31,7 +31,7 @@ ld.form.formWrite.submit();
 
 [[basic]] : 기본 용어 정의  
 [[LD]] : Lazy Duck 객체  
-[[log]] : 로그
+[[log]] : 로그  
 [[form]] : class.ld-form  
 [[date]] :   
 [[template]] : class.ld-template  
